@@ -1,0 +1,696 @@
+/* ═══════════════════════════════════════════════════════════════
+   RYUJIN — Global Design System
+   Dark luxury katana brand experience
+═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --black: #0a0a0a;
+  --charcoal: #111111;
+  --charcoal-mid: #1a1a1a;
+  --steel: #6f7378;
+  --steel-light: #9a9fa5;
+  --bone: #f2eee8;
+  --bone-dim: #c8c4be;
+  --crimson: #7a1111;
+  --crimson-bright: #a01515;
+  --gold: #8d7748;
+  --gold-light: #b09460;
+  --white: #ffffff;
+
+  --font-display: 'Cinzel', serif;
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Outfit', sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
+  --ease-elegant: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  --z-loader: 9999;
+  --z-cursor: 9998;
+  --z-nav: 100;
+  --z-overlay: 50;
+}
+
+/* ─── Reset & Base ─── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: #060608;
+  color: var(--bone);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+body.loading {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: none;
+  font-family: inherit;
+}
+
+img, video {
+  display: block;
+  max-width: 100%;
+}
+
+/* ─── Typography Scale ─── */
+.display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 10vw, 9rem);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 6rem);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.display-md {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 4rem);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.heading-xl {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 5rem);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.heading-lg {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3.5vw, 3.5rem);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+
+.heading-md {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.5vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.body-lg {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  line-height: 1.8;
+}
+
+.body-md {
+  font-family: var(--font-sans);
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  line-height: 1.7;
+}
+
+.label {
+  font-family: var(--font-sans);
+  font-size: clamp(0.65rem, 1vw, 0.75rem);
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.label-crimson {
+  color: var(--crimson-bright);
+}
+
+.label-gold {
+  color: var(--gold-light);
+}
+
+.label-steel {
+  color: var(--steel-light);
+}
+
+/* ─── Layout ─── */
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 5vw;
+}
+
+.container-wide {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 4vw;
+}
+
+section {
+  position: relative;
+}
+
+/* ─── Dividers & Lines ─── */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--steel) 20%, var(--steel) 80%, transparent);
+  opacity: 0.2;
+}
+
+.divider-v {
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent, var(--steel) 20%, var(--steel) 80%, transparent);
+  opacity: 0.2;
+}
+
+.blade-line {
+  display: inline-block;
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--crimson-bright), var(--gold));
+  vertical-align: middle;
+  margin: 0 1.5rem;
+}
+
+/* ─── Buttons ─── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 2.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  transition: all 0.4s var(--ease-elegant);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-elegant);
+}
+
+.btn:hover::before {
+  transform: scaleX(1);
+}
+
+.btn-primary {
+  border: 1px solid var(--bone);
+  color: var(--bone);
+  background: transparent;
+}
+
+.btn-primary::before {
+  background: var(--bone);
+}
+
+.btn-primary:hover {
+  color: var(--black);
+}
+
+.btn-crimson {
+  border: 1px solid var(--crimson-bright);
+  color: var(--crimson-bright);
+  background: transparent;
+}
+
+.btn-crimson::before {
+  background: var(--crimson-bright);
+}
+
+.btn-crimson:hover {
+  color: var(--bone);
+}
+
+.btn-ghost {
+  border: 1px solid rgba(242, 238, 232, 0.2);
+  color: var(--bone-dim);
+  background: transparent;
+}
+
+.btn-ghost:hover {
+  border-color: var(--bone);
+  color: var(--bone);
+}
+
+.btn-icon {
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(242, 238, 232, 0.2);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.btn-icon:hover {
+  border-color: var(--bone);
+  background: rgba(242, 238, 232, 0.05);
+}
+
+/* ─── Text Reveal Animations ─── */
+.reveal-wrapper {
+  overflow: hidden;
+}
+
+.reveal-line {
+  display: block;
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+.reveal-line.visible {
+  animation: revealUp 0.9s var(--ease-out-expo) forwards;
+}
+
+@keyframes revealUp {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s var(--ease-elegant);
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Canvas containers ─── */
+.canvas-wrapper {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 2px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--steel);
+  border-radius: 1px;
+}
+
+/* ─── Selection ─── */
+::selection {
+  background: var(--crimson);
+  color: var(--bone);
+}
+
+/* ─── Utility ─── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 200;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  body {
+    cursor: auto;
+  }
+  button {
+    cursor: auto;
+  }
+  .noise-overlay {
+    opacity: 0.02;
+  }
+}
+
+/* ══════════════════════════════════════════
+   MOBILE-FIRST RESPONSIVE OVERRIDES
+   All layout fixes that cannot be done with
+   inline styles (media queries needed).
+══════════════════════════════════════════ */
+
+/* ─── Footer grid ─── */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 4rem;
+}
+
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* ─── Philosophy section 2-col → 1-col ─── */
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .philosophy-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+/* ─── Collection section header 2-col → 1-col ─── */
+.collection-header-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: end;
+  margin-bottom: 3rem;
+}
+
+@media (max-width: 768px) {
+  .collection-header-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* ─── Collection product card inner grid ─── */
+.product-card-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .product-card-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .product-card-price {
+    text-align: left !important;
+  }
+}
+
+/* ─── Collection product detail sub-grid ─── */
+.product-spec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 480px) {
+  .product-spec-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ─── Forge section header 2-col → 1-col ─── */
+.forge-header-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: end;
+  margin-bottom: 6rem;
+}
+
+@media (max-width: 768px) {
+  .forge-header-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+}
+
+/* ─── Forge stages grid 4-col → 2-col → 1-col ─── */
+.forge-stages-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(111, 115, 120, 0.08);
+}
+
+@media (max-width: 900px) {
+  .forge-stages-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .forge-stages-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── Forge active stage detail ─── */
+.forge-active-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 4rem;
+}
+
+@media (max-width: 768px) {
+  .forge-active-detail {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .forge-active-detail-right {
+    text-align: left !important;
+  }
+}
+
+/* ─── Legacy pillars 4-col → 2-col → 1-col ─── */
+.legacy-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+
+@media (max-width: 900px) {
+  .legacy-pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .legacy-pillar {
+    border-left: 1px solid rgba(111, 115, 120, 0.12) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .legacy-pillars-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── Poetry indent — reduce on mobile ─── */
+@media (max-width: 768px) {
+  .poetry-line-indent-lg  { padding-left: 8vw  !important; }
+  .poetry-line-indent-md  { padding-left: 4vw  !important; }
+  .poetry-line-indent-xl  { padding-left: 12vw !important; }
+}
+
+/* ─── Configurator sticky preview + options 2-col → 1-col ─── */
+.configurator-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .configurator-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* ─── Configurator sticky preview height ─── */
+.configurator-preview {
+  position: sticky;
+  top: 10vh;
+  height: 60vh;
+  border: 1px solid rgba(111, 115, 120, 0.1);
+  overflow: hidden;
+  background: #060608;
+}
+
+@media (max-width: 768px) {
+  .configurator-preview {
+    position: relative;
+    top: 0;
+    height: clamp(260px, 50vw, 60vh);
+  }
+}
+
+/* ─── Testimonials header 2-col → 1-col ─── */
+.testimonials-header-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 6rem;
+  align-items: end;
+  margin-bottom: 6rem;
+}
+
+@media (max-width: 768px) {
+  .testimonials-header-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+}
+
+/* ─── Testimonials cards grid 2-col → 1-col ─── */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: rgba(111, 115, 120, 0.08);
+}
+
+@media (max-width: 768px) {
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── FinalCTA content grid ─── */
+.finalcta-content-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: flex-end;
+  padding: 0 5vw;
+}
+
+@media (max-width: 768px) {
+  .finalcta-content-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .finalcta-meta-strip {
+    flex-direction: row !important;
+    gap: 2rem !important;
+    border-left: none !important;
+    border-top: 1px solid rgba(111, 115, 120, 0.1);
+    padding-left: 0 !important;
+    padding-top: 1.5rem;
+  }
+  .finalcta-meta-strip > div {
+    text-align: left !important;
+  }
+}
+
+/* ─── Craftsmanship section — stack on mobile ─── */
+.craft-sticky-layout {
+  display: flex;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .craft-sticky-layout {
+    flex-direction: column;
+  }
+  .craft-viewer-panel {
+    flex: none !important;
+    width: 100% !important;
+    height: 50vh;
+  }
+  .craft-info-panel {
+    flex: none !important;
+    width: 100% !important;
+    height: 50vh;
+    border-left: none !important;
+    border-top: 1px solid rgba(111, 115, 120, 0.07);
+    padding: 1.5rem 4vw !important;
+  }
+}
+
+/* ─── Section padding — reduce on mobile ─── */
+@media (max-width: 768px) {
+  .section-pad-lg {
+    padding-top: clamp(4rem, 10vw, 8rem) !important;
+    padding-bottom: clamp(4rem, 10vw, 8rem) !important;
+  }
+  .section-pad-xl {
+    padding-top: clamp(5rem, 12vw, 12rem) !important;
+    padding-bottom: clamp(5rem, 12vw, 12rem) !important;
+  }
+}
+
+/* ─── Navigation reserve button — hide on very small screens ─── */
+@media (max-width: 380px) {
+  .nav-reserve-btn {
+    display: none !important;
+  }
+}
